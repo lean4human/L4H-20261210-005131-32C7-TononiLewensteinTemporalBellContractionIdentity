@@ -24,6 +24,30 @@
           "value": "该恒等式补足论文把时序 Clauser–Horne 概率差化为单粒子传播子端点项时所缺的猜想步骤，并覆盖每个开放 XX 链长度。"
         }
       },
+      "review": {
+        "boundary_cases": "The length-two case keeps both endpoints distinct. At zero time the evolution and propagator are identities, and at zero hopping the one-particle matrix is diagonal.",
+        "correspondence": {
+          "conclusion": "The two endpoint vacuum contractions add before the real part. The right-hand side takes the real part of the last diagonal propagator entry minus the first-row last-column entry.",
+          "correspondence": "The paper’s creation-operator evolution fixes the site-basis propagator for equation four. With the printed alternating site signs the hopping term flips, reversing the off-diagonal endpoint entry at even lengths.",
+          "definitions": "The full occupation basis, signed open-chain Hamiltonian, Heisenberg evolution, last-site string, empty vacuum and creation propagator match the manuscript’s explicit definitions.",
+          "hypotheses": "The length is an integer of at least two, the boundaries are open, and the coupling, chemical potential and time are independently real.",
+          "reviewer": "site-review-zA0LUE1olnZlJT4Z2GUa9mm9B9tAQiK5avZZx9yEook",
+          "scope": "The freeze records the operational creation-operator reading of equation fifteen. The physical elapsed time is nonnegative, and the real-part equality extends to all real times by complex conjugation.",
+          "source_statement": "Andrea Tononi and Maciej Lewenstein conjecture the displayed real-part equality in the third subsection of Methods subsection D, Derivation of Equation Five, on printed page seven of arXiv version four."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and implements the operators explicitly. The fixed Trureturing declaration provides the later proof and remains a citation in the source review.",
+        "domains": "The chain length is a natural number of at least two, equivalent to the eligible integer lengths. The complete occupation basis is Boolean, all amplitudes are complex and all three parameters are real.",
+        "evidence": {
+          "audit_sha256": "a9ce1821580a8a0a8319adc8ea1779c507bb594de5adcc12e0fd9ce91daaa0dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db28bce09af734946d681d20425cd2f6bbaa0294fc846a24affb8e685fd97986"
+        },
+        "nonvacuity": "For example, the two-site chain with zero hopping, zero chemical potential and zero time has the required empty vacuum, distinct endpoints and well-defined entries.",
+        "preparer": "site-publication-05feb2759a823be8e175cb241b33e772c7b2ad12",
+        "reviewer": "site-review-zA0LUE1olnZlJT4Z2GUa9mm9B9tAQiK5avZZx9yEook",
+        "source_sha256": "eecc54abedc28820d65a903dd9482358deef8aaa4b604decda990055c5c79599",
+        "target_digest": "7976bcdbb3c2ca9233c1b47e144bad2c59bd26bda61c7dbe6f5a12afa4568f14"
+      },
       "source": {
         "authors": [
           "Andrea Tononi",
@@ -35,7 +59,7 @@
         "revision": "05feb2759a823be8e175cb241b33e772c7b2ad12",
         "sha256": "eecc54abedc28820d65a903dd9482358deef8aaa4b604decda990055c5c79599"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7976bcdbb3c2ca9233c1b47e144bad2c59bd26bda61c7dbe6f5a12afa4568f14"
     }
   }

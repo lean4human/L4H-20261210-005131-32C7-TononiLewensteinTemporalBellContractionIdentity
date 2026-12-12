@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $N\\ge 2$ and all real $J,\\mu,t$, let $f_j$ be the Jordan–Wigner annihilation operators on the full occupation space $(\\mathbb C^2)^{\\otimes N}$, let $|0\\rangle$ be its empty vacuum, and set",
+      "id": "domain-and-occupation",
+      "lean_fragment": "abbrev tlAssignment (N : ℕ) := Fin N → Bool\nabbrev tlFullOperator (N : ℕ) := Matrix (tlAssignment N) (tlAssignment N) ℂ\n\ndef tlPrefixCount {N : ℕ} (s : tlAssignment N) (j : Fin N) : ℕ :=\n  (Finset.univ.filter (fun k : Fin N => k < j ∧ s k = true)).card\n\ndef tlFullC {N : ℕ} (j : Fin N) : tlFullOperator N :=\n  fun s t => if t j = true ∧ s = Function.update t j false then\n    (-1 : ℂ) ^ tlPrefixCount t j else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH=-J\\sum_{j=1}^{N-1}(f_j^\\dagger f_{j+1}+f_{j+1}^\\dagger f_j)-\\mu\\sum_{j=1}^N f_j^\\dagger f_j.\n$$\nLet $h$ be the one-particle matrix with $h_{jj}=-\\mu$, $h_{j,j+1}=h_{j+1,j}=-J$, and all other entries zero, and let $G(t)=e^{ith}$. Define",
+      "id": "open-hamiltonian",
+      "lean_fragment": "def tlHopping (N : ℕ) (J μ : ℝ) : Matrix (Fin N) (Fin N) ℂ :=\n  fun i j => if i = j then -(μ : ℂ)\n    else if i.val + 1 = j.val ∨ j.val + 1 = i.val then -(J : ℂ) else 0\n\nnoncomputable def tlHamiltonian (N : ℕ) (J μ : ℝ) : tlFullOperator N :=\n  ∑ i : Fin N, ∑ j : Fin N,\n    tlHopping N J μ i j • (Matrix.conjTranspose (tlFullC i) * tlFullC j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chain has open boundary conditions and $N\\ge2$. The operators are the Jordan–Wigner fermionic operators on the full occupation space, the vacuum is the all-empty state, and the endpoint string is ordered by increasing site index. The Hamiltonian and Heisenberg evolution use the signs and convention displayed in the statement. The propagator is the matrix exponential $G(t)=e^{ith}$ of the stated one-particle hopping matrix. Here the propagator gives the coefficients of time-evolved creation operators in the site basis. This fixes the sign convention by the stated Hamiltonian. In the same site basis, the alternating site sign in the printed spectral expression corresponds to the opposite hopping sign.",
+      "id": "creation-propagator",
+      "lean_fragment": "noncomputable def tlPropagator (N : ℕ) (J μ t : ℝ) : Matrix (Fin N) (Fin N) ℂ :=\n  NormedSpace.exp (((t : ℂ) * Complex.I) • tlHopping N J μ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sigma_N^x=\\left[\\prod_{j<N}(1-2f_j^\\dagger f_j)\\right](f_N^\\dagger+f_N),\n\\qquad \\sigma_N^x(t)=e^{itH}\\sigma_N^x e^{-itH},\n$$\nwhere the product is in increasing site order. Prove that",
+      "id": "evolved-endpoint-spin",
+      "lean_fragment": "noncomputable def tlEvolve {N : ℕ} (J μ t : ℝ) (A : tlFullOperator N) : tlFullOperator N :=\n  NormedSpace.exp (((t : ℂ) * Complex.I) • tlHamiltonian N J μ) * A *\n    NormedSpace.exp (-(((t : ℂ) * Complex.I) • tlHamiltonian N J μ))\n\nnoncomputable def tlSigmaXLast (N : ℕ) (hN : 0 < N) : tlFullOperator N :=\n  (((List.finRange N).filter (fun j => j.val < N - 1)).map\n    (fun j => (1 : tlFullOperator N) - (2 : ℂ) •\n      (Matrix.conjTranspose (tlFullC j) * tlFullC j))).prod *\n      (Matrix.conjTranspose (tlFullC ⟨N - 1, Nat.sub_lt hN (by omega)⟩) +\n        tlFullC ⟨N - 1, Nat.sub_lt hN (by omega)⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $N\\ge 2$ and all real $J,\\mu,t$, let $f_j$ be the Jordan–Wigner annihilation operators on the full occupation space $(\\mathbb C^2)^{\\otimes N}$, let $|0\\rangle$ be its empty vacuum, and set",
+      "id": "empty-vacuum",
+      "lean_fragment": "def tlVacuumIndex (N : ℕ) : tlAssignment N := fun _ => false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{Re}\\!\\left[\\langle0|f_Nf_1\\sigma_N^x(t)f_1^\\dagger|0\\rangle+\\langle0|f_Nf_1\\sigma_N^x(t)f_N^\\dagger|0\\rangle\\right]\n=\\operatorname{Re}\\!\\left[G_{NN}(t)-G_{1N}(t)\\right].\n$$",
+      "id": "contraction-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (hN : 2 ≤ N) (J μ t : ℝ),\n    let first : Fin N := ⟨0, by omega⟩\n    let last : Fin N := ⟨N - 1, by omega⟩\n    let X := tlEvolve J μ t (tlSigmaXLast N (by omega))\n    ((tlFullC last * tlFullC first * X * Matrix.conjTranspose (tlFullC first))\n        (tlVacuumIndex N) (tlVacuumIndex N) +\n      (tlFullC last * tlFullC first * X * Matrix.conjTranspose (tlFullC last))\n        (tlVacuumIndex N) (tlVacuumIndex N)).re =\n      (tlPropagator N J μ t last last - tlPropagator N J μ t first last).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05feb2759a823be8e175cb241b33e772c7b2ad12",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement equates the real part of the sum of two vacuum contractions with the real part of the last diagonal propagator entry minus the first-row last-column entry. It covers every open chain of at least two sites under the creation-operator evolution convention.",
+      "credit": "Andrea Tononi and Maciej Lewenstein proposed the identity in equation fifteen and reported finite-chain checks. Trureturing later proved the identity under the creation-operator propagation convention used here.",
+      "motivation": "The temporal Clauser–Horne calculation needs this endpoint contraction to express the difference of two conditional probabilities through the one-particle propagator.",
+      "statement": "For every integer $N\\ge 2$ and all real $J,\\mu,t$, let $f_j$ be the Jordan–Wigner annihilation operators on the full occupation space $(\\mathbb C^2)^{\\otimes N}$, let $|0\\rangle$ be its empty vacuum, and set\n$$\nH=-J\\sum_{j=1}^{N-1}(f_j^\\dagger f_{j+1}+f_{j+1}^\\dagger f_j)-\\mu\\sum_{j=1}^N f_j^\\dagger f_j.\n$$\nLet $h$ be the one-particle matrix with $h_{jj}=-\\mu$, $h_{j,j+1}=h_{j+1,j}=-J$, and all other entries zero, and let $G(t)=e^{ith}$. Define\n$$\n\\sigma_N^x=\\left[\\prod_{j<N}(1-2f_j^\\dagger f_j)\\right](f_N^\\dagger+f_N),\n\\qquad \\sigma_N^x(t)=e^{itH}\\sigma_N^x e^{-itH},\n$$\nwhere the product is in increasing site order. Prove that\n$$\n\\operatorname{Re}\\!\\left[\\langle0|f_Nf_1\\sigma_N^x(t)f_1^\\dagger|0\\rangle+\\langle0|f_Nf_1\\sigma_N^x(t)f_N^\\dagger|0\\rangle\\right]\n=\\operatorname{Re}\\!\\left[G_{NN}(t)-G_{1N}(t)\\right].\n$$",
+      "title": "Tononi–Lewenstein temporal Bell endpoint contraction identity"
+    },
+    "zh": {
+      "contribution": "形式化陈述涵盖每条至少有两个站点的开放链。它把两项真空收缩之和的实部等同于传播子末对角元减去首行末列元后的实部，传播子按产生算子的演化定义。",
+      "credit": "安德烈亚·托诺尼与马切伊·莱文斯坦在式十五提出该猜想，并报告了有限链核对。Trureturing 随后在此处采用的产生算子传播约定下证明了恒等式。",
+      "motivation": "论文计算时序克劳泽–霍恩不等式中的两项条件概率之差，需要用这条端点收缩恒等式把真空矩阵元化为单粒子传播子的矩阵元。",
+      "statement": "对每个整数 $N\\ge 2$ 及任意实数 $J,\\mu,t$，设 $f_j$ 是全占据空间 $(\\mathbb C^2)^{\\otimes N}$ 上的 Jordan–Wigner 湮灭算子，$|0\\rangle$ 是空真空态，并用下式定义哈密顿量。\n$$\nH=-J\\sum_{j=1}^{N-1}(f_j^\\dagger f_{j+1}+f_{j+1}^\\dagger f_j)-\\mu\\sum_{j=1}^N f_j^\\dagger f_j\n$$\n令单粒子矩阵 $h$ 的对角元为 $h_{jj}=-\\mu$，相邻非对角元为 $h_{j,j+1}=h_{j+1,j}=-J$，其余元为零，并令 $G(t)=e^{ith}$。定义\n$$\n\\sigma_N^x=\\left[\\prod_{j<N}(1-2f_j^\\dagger f_j)\\right](f_N^\\dagger+f_N),\n\\qquad \\sigma_N^x(t)=e^{itH}\\sigma_N^x e^{-itH},\n$$\n其中乘积按站点递增顺序排列。证明下列恒等式。\n$$\n\\operatorname{Re}\\!\\left[\\langle0|f_Nf_1\\sigma_N^x(t)f_1^\\dagger|0\\rangle+\\langle0|f_Nf_1\\sigma_N^x(t)f_N^\\dagger|0\\rangle\\right]\n=\\operatorname{Re}\\!\\left[G_{NN}(t)-G_{1N}(t)\\right]\n$$",
+      "title": "Tononi–Lewenstein 时序贝尔端点收缩恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-005131-32C7-TononiLewensteinTemporalBellContractionIdentity",
+  "review_scope": {
+    "boundary_cases": "The length-two case keeps both endpoints distinct. At zero time the evolution and propagator are identities, and at zero hopping the one-particle matrix is diagonal.",
+    "correspondence": {
+      "conclusion": "The two endpoint vacuum contractions add before the real part. The right-hand side takes the real part of the last diagonal propagator entry minus the first-row last-column entry.",
+      "correspondence": "The paper’s creation-operator evolution fixes the site-basis propagator for equation four. With the printed alternating site signs the hopping term flips, reversing the off-diagonal endpoint entry at even lengths.",
+      "definitions": "The full occupation basis, signed open-chain Hamiltonian, Heisenberg evolution, last-site string, empty vacuum and creation propagator match the manuscript’s explicit definitions.",
+      "hypotheses": "The length is an integer of at least two, the boundaries are open, and the coupling, chemical potential and time are independently real.",
+      "reviewer": "site-review-zA0LUE1olnZlJT4Z2GUa9mm9B9tAQiK5avZZx9yEook",
+      "scope": "The freeze records the operational creation-operator reading of equation fifteen. The physical elapsed time is nonnegative, and the real-part equality extends to all real times by complex conjugation.",
+      "source_statement": "Andrea Tononi and Maciej Lewenstein conjecture the displayed real-part equality in the third subsection of Methods subsection D, Derivation of Equation Five, on printed page seven of arXiv version four."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and implements the operators explicitly. The fixed Trureturing declaration provides the later proof and remains a citation in the source review.",
+    "domains": "The chain length is a natural number of at least two, equivalent to the eligible integer lengths. The complete occupation basis is Boolean, all amplitudes are complex and all three parameters are real.",
+    "nonvacuity": "For example, the two-site chain with zero hopping, zero chemical potential and zero time has the required empty vacuum, distinct endpoints and well-defined entries.",
+    "preparer": "site-publication-05feb2759a823be8e175cb241b33e772c7b2ad12",
+    "reviewer": "site-review-zA0LUE1olnZlJT4Z2GUa9mm9B9tAQiK5avZZx9yEook",
+    "source_sha256": "eecc54abedc28820d65a903dd9482358deef8aaa4b604decda990055c5c79599",
+    "target_digest": "7976bcdbb3c2ca9233c1b47e144bad2c59bd26bda61c7dbe6f5a12afa4568f14"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrea Tononi",
+      "Maciej Lewenstein"
+    ],
+    "locator": "Fourth arXiv version, printed page seven, Methods, third subsection of the derivation of equation five, equation fifteen and the preceding conjecture sentence.",
+    "path": "README.md",
+    "prior_credit": "Tononi and Lewenstein posed equation fifteen and reported finite-chain checks. Trureturing subsequently proved the claim for every admissible chain length under the creation-operator propagation convention for the open XX Hamiltonian.",
+    "revision": "05feb2759a823be8e175cb241b33e772c7b2ad12",
+    "sha256": "eecc54abedc28820d65a903dd9482358deef8aaa4b604decda990055c5c79599"
+  },
+  "source_digest": "eecc54abedc28820d65a903dd9482358deef8aaa4b604decda990055c5c79599",
+  "sources": {
+    "README.md": {
+      "sha256": "eecc54abedc28820d65a903dd9482358deef8aaa4b604decda990055c5c79599"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexConjugate\n\nabbrev tlAssignment (N : ℕ) := Fin N → Bool\nabbrev tlFullOperator (N : ℕ) := Matrix (tlAssignment N) (tlAssignment N) ℂ\n\ndef tlPrefixCount {N : ℕ} (s : tlAssignment N) (j : Fin N) : ℕ :=\n  (Finset.univ.filter (fun k : Fin N => k < j ∧ s k = true)).card\n\ndef tlFullC {N : ℕ} (j : Fin N) : tlFullOperator N :=\n  fun s t => if t j = true ∧ s = Function.update t j false then\n    (-1 : ℂ) ^ tlPrefixCount t j else 0\n\ndef tlHopping (N : ℕ) (J μ : ℝ) : Matrix (Fin N) (Fin N) ℂ :=\n  fun i j => if i = j then -(μ : ℂ)\n    else if i.val + 1 = j.val ∨ j.val + 1 = i.val then -(J : ℂ) else 0\n\nnoncomputable def tlHamiltonian (N : ℕ) (J μ : ℝ) : tlFullOperator N :=\n  ∑ i : Fin N, ∑ j : Fin N,\n    tlHopping N J μ i j • (Matrix.conjTranspose (tlFullC i) * tlFullC j)\n\nnoncomputable def tlPropagator (N : ℕ) (J μ t : ℝ) : Matrix (Fin N) (Fin N) ℂ :=\n  NormedSpace.exp (((t : ℂ) * Complex.I) • tlHopping N J μ)\n\nnoncomputable def tlEvolve {N : ℕ} (J μ t : ℝ) (A : tlFullOperator N) : tlFullOperator N :=\n  NormedSpace.exp (((t : ℂ) * Complex.I) • tlHamiltonian N J μ) * A *\n    NormedSpace.exp (-(((t : ℂ) * Complex.I) • tlHamiltonian N J μ))\n\nnoncomputable def tlSigmaXLast (N : ℕ) (hN : 0 < N) : tlFullOperator N :=\n  (((List.finRange N).filter (fun j => j.val < N - 1)).map\n    (fun j => (1 : tlFullOperator N) - (2 : ℂ) •\n      (Matrix.conjTranspose (tlFullC j) * tlFullC j))).prod *\n      (Matrix.conjTranspose (tlFullC ⟨N - 1, Nat.sub_lt hN (by omega)⟩) +\n        tlFullC ⟨N - 1, Nat.sub_lt hN (by omega)⟩)\n\ndef tlVacuumIndex (N : ℕ) : tlAssignment N := fun _ => false\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (hN : 2 ≤ N) (J μ t : ℝ),\n    let first : Fin N := ⟨0, by omega⟩\n    let last : Fin N := ⟨N - 1, by omega⟩\n    let X := tlEvolve J μ t (tlSigmaXLast N (by omega))\n    ((tlFullC last * tlFullC first * X * Matrix.conjTranspose (tlFullC first))\n        (tlVacuumIndex N) (tlVacuumIndex N) +\n      (tlFullC last * tlFullC first * X * Matrix.conjTranspose (tlFullC last))\n        (tlVacuumIndex N) (tlVacuumIndex N)).re =\n      (tlPropagator N J μ t last last - tlPropagator N J μ t first last).re\n",
+    "state": "preparing",
+    "target_digest": "7976bcdbb3c2ca9233c1b47e144bad2c59bd26bda61c7dbe6f5a12afa4568f14"
+  },
+  "target_id": "proposition"
+}
