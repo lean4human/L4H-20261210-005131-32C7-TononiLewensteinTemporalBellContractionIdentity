@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first site the prefix is empty. At the smallest admissible length there are two distinct endpoints and four occupation assignments.",
+      "clause": "domain-and-occupation",
+      "conclusion": "The matrix entry is nonzero only when the incoming site is occupied and the outgoing assignment is exactly the result of clearing it.",
+      "definitions": "Boolean assignments index the full occupation basis. The annihilator lowers an occupied site and contributes the parity of the occupied prefix, as in Methods subsection C.",
+      "dependencies": "The carrier uses finite site indices, Boolean functions, complex matrices and function update. Creation is the adjoint of this specified annihilator.",
+      "hypotheses": "Each site may be empty or occupied. The target fixes the Jordan–Wigner convention through the sign from sites strictly before the chosen site.",
+      "nonvacuity": "Occupying only the first site gives a matrix entry of one from that assignment to the all-empty assignment under first-site annihilation.",
+      "quantifiers": "For every integer length at least two, the target binds a natural length with a proof of the same lower bound and then binds three independent real parameters.",
+      "scope_and_credit": "Methods subsection C supplies the Jordan–Wigner operators. The finite Boolean basis explicitly realizes the occupation tensor product in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a two-site chain the first and last sites share its single bond. Zero coupling leaves precisely the on-site terms.",
+      "clause": "open-hamiltonian",
+      "conclusion": "Substitution into the double sum yields the two adjoint hopping terms on every bond and the signed on-site number term on every site.",
+      "definitions": "The one-particle matrix has minus the chemical potential on the diagonal and minus the coupling on the two orientations of each nearest-neighbor bond.",
+      "dependencies": "The quadratic Hamiltonian uses only the stated hopping matrix, the fixed Jordan–Wigner annihilators and their complex conjugate transposes.",
+      "hypotheses": "The adjacency comparison uses ordinary consecutive natural indices within the finite site range, implementing the open boundaries of the paper.",
+      "nonvacuity": "This finite sum is defined even at zero coupling and zero chemical potential. Nonzero real couplings also give valid instances.",
+      "quantifiers": "The Hamiltonian is fixed for each admissible chain length and independently for every real hopping coupling and chemical potential.",
+      "scope_and_credit": "The open boundaries come from the paragraph preceding equation three, and both signs and summation ranges follow the fermionic form in equation four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero time the propagator is the identity. The alternating row signs of the printed spectral formula reverse the off-diagonal endpoint sign at even lengths in the same basis.",
+      "clause": "creation-propagator",
+      "conclusion": "The row indexes the output creation site and the column indexes the original creation site. The positive imaginary phase agrees with the paper’s creation evolution.",
+      "definitions": "The exponential of the one-particle matrix multiplied by the imaginary unit and time gives the coefficients of the evolved creation operators in the fixed site basis.",
+      "dependencies": "This is the matrix exponential of the signed open-chain hopping matrix. The separately printed eigenvector expansion leaves the stated convention unchanged in this formalization.",
+      "hypotheses": "The freeze explicitly adopts the operational relation for creation operators stated in the main text and Methods subsection C, with the one-particle matrix from equation four.",
+      "nonvacuity": "The exponential is defined for every finite matrix here. At length two and time zero both endpoint entries in the equality are defined.",
+      "quantifiers": "The propagator is defined for each allowable length and every real coupling, chemical potential and time.",
+      "scope_and_credit": "Tononi and Lewenstein give the creation evolution relation. The Trureturing theorem covers this operational reading. The scope records the distinct printed spectral sign.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length two the string contains only the first-site factor. At time zero the conjugation returns the unevolved last-site spin.",
+      "clause": "evolved-endpoint-spin",
+      "conclusion": "The full Fock-space matrix evolves the endpoint spin by conjugation, which gives the time-dependent inverse Jordan–Wigner expression in Methods subsection C.",
+      "definitions": "The increasing list of sites strictly before the last produces the parity factors. Its product multiplies the sum of last-site creation and annihilation on the left.",
+      "dependencies": "The construction uses the list product, number operators, the full quadratic Hamiltonian and matrix exponentials.",
+      "hypotheses": "The finite endpoint is the last site. The displayed Hamiltonian determines the Heisenberg conjugation, with opposite exponent signs on the two sides.",
+      "nonvacuity": "The last site and ordered list exist for every length in the target, including length two with arbitrary real time.",
+      "quantifiers": "The definition of the endpoint spin uses positive length, which the target supplies from its bound of at least two.",
+      "scope_and_credit": "Methods subsection C gives the inverse Jordan–Wigner transformation and explicitly displays the evolved last-site observable used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two-site vacuum has both sites empty. The same assignment rule applies at larger lengths and at every parameter value.",
+      "clause": "empty-vacuum",
+      "conclusion": "The two contractions take the matrix entries with both row and column equal to this vacuum index.",
+      "definitions": "The vacuum index is the function assigning false occupancy to every site, representing the empty state in the full occupation basis.",
+      "dependencies": "Only the stated finite assignment representation is needed to construct this index and read the vacuum matrix entry.",
+      "hypotheses": "The empty vacuum is fixed by the statement. No ground-state hypothesis or further restriction on the chemical potential appears.",
+      "nonvacuity": "The constant false function explicitly inhabits the occupation index type at every admissible length.",
+      "quantifiers": "Every admissible chain length supplies one specified all-empty configuration for both sides of each vacuum matrix entry.",
+      "scope_and_credit": "The particle vacuum in equations fourteen and fifteen is the all-empty Jordan–Wigner state prepared in Methods.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum length supplies distinct endpoints. Reversing time conjugates both complex expressions because the defining matrices have real entries, so both real parts are even.",
+      "clause": "contraction-equality",
+      "conclusion": "The real part of their sum equals the real part of the last diagonal propagator entry minus the first-row last-column entry, with the minus sign inside the real part.",
+      "definitions": "Paper sites one and the final site are indices zero and length minus one. The adjoints on the right of the evolved spin are first-site and last-site creation.",
+      "dependencies": "The target builds the vacuum entries and propagator from the definitions above. It assumes no contraction identity and imports only Mathlib.",
+      "hypotheses": "The two vacuum products use the indicated order of the last-site and first-site annihilators and the specified open-chain time evolution.",
+      "nonvacuity": "Length two at zero time and zero coupling gives a concrete admissible equality of vacuum matrix elements with all terms defined.",
+      "quantifiers": "The equality is universal over lengths at least two and every real coupling, chemical potential and time. The length proof introduces no additional restriction.",
+      "scope_and_credit": "Equation fifteen is the authors’ conjecture. The fixed later Trureturing result proves this real-part identity with the same creation-operator propagation convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db28bce09af734946d681d20425cd2f6bbaa0294fc846a24affb8e685fd97986",
+  "repository": "lean4human/L4H-20261210-005131-32C7-TononiLewensteinTemporalBellContractionIdentity",
+  "reviewer_operation": "site-review-zA0LUE1olnZlJT4Z2GUa9mm9B9tAQiK5avZZx9yEook",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for every obligation in the frozen English and Chinese statements and assumptions. Equations three and four and Methods subsection C fix the carrier, Hamiltonian, evolution and propagator. The exact equation fifteen on printed page seven fixes the contractions and direction. The frozen reading states how the operational creation relation resolves the printed spectral sign difference. The authors’ finite checks and Trureturing’s later complete proof have separate citations.",
+  "source_digest": "eecc54abedc28820d65a903dd9482358deef8aaa4b604decda990055c5c79599",
+  "target_id": "proposition"
+}
