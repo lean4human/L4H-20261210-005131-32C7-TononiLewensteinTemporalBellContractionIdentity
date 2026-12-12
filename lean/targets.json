@@ -19,7 +19,7 @@
           "value": "This identity supplies the conjectural endpoint contraction used to reduce the temporal Clauser–Horne probability difference to one-particle propagator entries for every open XX chain length."
         },
         "zh": {
-          "statement": "对每个整数 $N\\ge 2$ 及任意实数 $J,\\mu,t$，设 $f_j$ 是全占据空间 $(\\mathbb C^2)^{\\otimes N}$ 上的 Jordan–Wigner 湮灭算子，$|0\\rangle$ 是空真空态，并令\n$$\nH=-J\\sum_{j=1}^{N-1}(f_j^\\dagger f_{j+1}+f_{j+1}^\\dagger f_j)-\\mu\\sum_{j=1}^N f_j^\\dagger f_j。\n$$\n令单粒子矩阵 $h$ 的对角元为 $h_{jj}=-\\mu$，相邻非对角元为 $h_{j,j+1}=h_{j+1,j}=-J$，其余元为零，并令 $G(t)=e^{ith}$。定义\n$$\n\\sigma_N^x=\\left[\\prod_{j<N}(1-2f_j^\\dagger f_j)\\right](f_N^\\dagger+f_N),\n\\qquad \\sigma_N^x(t)=e^{itH}\\sigma_N^x e^{-itH},\n$$\n其中乘积按站点递增顺序排列。证明\n$$\n\\operatorname{Re}\\!\\left[\\langle0|f_Nf_1\\sigma_N^x(t)f_1^\\dagger|0\\rangle+\\langle0|f_Nf_1\\sigma_N^x(t)f_N^\\dagger|0\\rangle\\right]\n=\\operatorname{Re}\\!\\left[G_{NN}(t)-G_{1N}(t)\\right]。\n$$",
+          "statement": "对每个整数 $N\\ge 2$ 及任意实数 $J,\\mu,t$，设 $f_j$ 是全占据空间 $(\\mathbb C^2)^{\\otimes N}$ 上的 Jordan–Wigner 湮灭算子，$|0\\rangle$ 是空真空态，并用下式定义哈密顿量。\n$$\nH=-J\\sum_{j=1}^{N-1}(f_j^\\dagger f_{j+1}+f_{j+1}^\\dagger f_j)-\\mu\\sum_{j=1}^N f_j^\\dagger f_j\n$$\n令单粒子矩阵 $h$ 的对角元为 $h_{jj}=-\\mu$，相邻非对角元为 $h_{j,j+1}=h_{j+1,j}=-J$，其余元为零，并令 $G(t)=e^{ith}$。定义\n$$\n\\sigma_N^x=\\left[\\prod_{j<N}(1-2f_j^\\dagger f_j)\\right](f_N^\\dagger+f_N),\n\\qquad \\sigma_N^x(t)=e^{itH}\\sigma_N^x e^{-itH},\n$$\n其中乘积按站点递增顺序排列。证明下列恒等式。\n$$\n\\operatorname{Re}\\!\\left[\\langle0|f_Nf_1\\sigma_N^x(t)f_1^\\dagger|0\\rangle+\\langle0|f_Nf_1\\sigma_N^x(t)f_N^\\dagger|0\\rangle\\right]\n=\\operatorname{Re}\\!\\left[G_{NN}(t)-G_{1N}(t)\\right]\n$$",
           "title": "Tononi–Lewenstein 时序贝尔端点收缩恒等式",
           "value": "该恒等式补足论文把时序 Clauser–Horne 概率差化为单粒子传播子端点项时所缺的猜想步骤，并覆盖每个开放 XX 链长度。"
         }
@@ -29,11 +29,11 @@
           "Andrea Tononi",
           "Maciej Lewenstein"
         ],
-        "locator": "arXiv:2409.17290v4, Methods §D.3, printed p. 7, Eq. (15), the sentence beginning “However, we conjecture that”.",
+        "locator": "Fourth arXiv version, printed page seven, Methods, third subsection of the derivation of equation five, equation fifteen and the preceding conjecture sentence.",
         "path": "README.md",
-        "prior_credit": "Tononi and Lewenstein posed the identity as a conjecture in Eq. (15) of arXiv:2409.17290v4. TrureTuring proves the exact all-N statement for the displayed open-chain Hamiltonian, vacuum, endpoint string and propagator in D5.S3.Quantum.SpinChains.TemporalBellContractionIdentity.result at fixed revision b253d330cf4d798996da941c53ba792e34f46e40.",
-        "revision": "9ff22107ae06129da474dbdfdeaaec929acea570",
-        "sha256": "a4ce2fad99d54a11396fbc935cd8433d6a527093664ba10bad70a294ace16c30"
+        "prior_credit": "Tononi and Lewenstein posed equation fifteen and reported finite-chain checks. Trureturing subsequently proved the claim for every admissible chain length under the creation-operator propagation convention for the open XX Hamiltonian.",
+        "revision": "05feb2759a823be8e175cb241b33e772c7b2ad12",
+        "sha256": "eecc54abedc28820d65a903dd9482358deef8aaa4b604decda990055c5c79599"
       },
       "state": "preparing",
       "target_digest": "7976bcdbb3c2ca9233c1b47e144bad2c59bd26bda61c7dbe6f5a12afa4568f14"
